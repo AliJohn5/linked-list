@@ -1,28 +1,29 @@
 #include "linked_list.hpp"
-
+#include <iostream>
 
 int main()
 {
+    LinkedList<int> l1 = std::vector({0, 1, 2});
+    LinkedList<int> l2 = l1;
 
-    LinkedList<int> data(std::vector<int>{0, 1, 2, 3, 4, 5, 6, 7, 8, 9});
-
-    for (const auto &x : data.toVector())
-    {
+    for (auto &x : l1.toVector())
         std::cout << x << " ";
-    }
+    std::cout << std::endl;
+    for (auto &x : l2.toVector())
+        std::cout << x << " ";
     std::cout << std::endl;
 
-    std::cout << "Size: " << data.size() << std::endl;
+    l1.clear();
 
-    data.pushBack(10);
+    for (auto &x : l1.toVector())
+        std::cout << x << " ";
+    std::cout << std::endl;
+    for (auto &x : l2.toVector())
+        std::cout << x << " ";
+    std::cout << std::endl;
 
-    std::cout << "Element at index 5: " << data.at(5) << std::endl;
-
-    std::cout << "New Size: " << data.size() << std::endl;
-
-    data.clear();
-
-    std::cout << "Size after clear: " << data.size() << std::endl;
-
+    for (const auto& x : l2)
+        std::cout << x << " ";
+    std::cout << std::endl;
     return 0;
 }

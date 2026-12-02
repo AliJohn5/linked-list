@@ -63,6 +63,13 @@ public:
     _size = data.size();
   }
 
+  LinkedList() {
+    // Default constructor
+    _root = nullptr;
+    _last = nullptr;
+    _size = 0;
+  }
+
   ~LinkedList() {
     // Destructor to free memory
     Node *n = _root;
